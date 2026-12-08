@@ -1,1 +1,37 @@
+name: Telegram Channel Auto-Poster
 
+on:
+  schedule:
+    # ጠዋት 12:00 (6:00 AM EAT = 03:00 UTC) - የምስጋና ጥቅስ
+    - cron: "0 3 * * *"
+    # ማታ 1:00 (7:00 PM EAT = 16:00 UTC) - Quiz 1
+    - cron: "0 16 * * *"
+    # ማታ 2:00 (8:00 PM EAT = 17:00 UTC) - Quiz 2
+    - cron: "0 17 * * *"
+    # ማታ 3:00 (9:00 PM EAT = 18:00 UTC) - Quiz 3
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+    inputs:
+      post_slot:
+        description: "Slot to test (morning, evening_1, evening_2, evening_3)"
+        required: false
+        default: "morning"
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Telegram Poster
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: "@Hiyaw_WorshipET"
+          POST_SLOT: ${{ github.event.inputs.post_slot }}
+        run: python3 post_bot.py
