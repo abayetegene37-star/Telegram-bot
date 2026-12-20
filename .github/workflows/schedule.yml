@@ -2,8 +2,6 @@ name: Telegram Channel Auto-Poster
 
 on:
   schedule:
-    # ጠዋት 12:00 (6:00 AM EAT = 03:00 UTC) - የምስጋና ጥቅስ
-    - cron: "0 3 * * *"
     # ማታ 1:00 (7:00 PM EAT = 16:00 UTC) - Quiz 1
     - cron: "0 16 * * *"
     # ማታ 2:00 (8:00 PM EAT = 17:00 UTC) - Quiz 2
@@ -13,9 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       post_slot:
-        description: "Slot to test (morning, evening_1, evening_2, evening_3)"
+        description: "Slot to test (evening_1, evening_2, evening_3)"
         required: false
-        default: "morning"
+        default: "evening_1"
 
 jobs:
   post:
